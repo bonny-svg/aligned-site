@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #FAF7F2;
+  --color-bg-alt: #F2EDE4;
+  --color-ink: #2A2A2A;
+  --color-ink-soft: #5A5A5A;
+  --color-accent: #6B7F5C;
+  --color-accent-deep: #3F4F38;
+  --color-line: #E5DFD3;
+  --color-white: #ffffff;
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FAF7F2;
+  color: #2A2A2A;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Drop cap on first paragraph of long-form sections */
+.drop-cap::first-letter {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 3.5em;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.08em;
+  margin-top: 0.05em;
+  color: #6B7F5C;
+  font-weight: 700;
+}
+
+/* Sage accent quotation marks for testimonials */
+.testimonial-quote::before {
+  content: "\201C";
+  color: #6B7F5C;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 4rem;
+  line-height: 0;
+  vertical-align: -1rem;
+  margin-right: 0.1em;
 }
